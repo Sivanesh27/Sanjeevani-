@@ -1,0 +1,566 @@
+{
+"telmah": [
+"Telmisartan",
+"Hydrochlorothiazide"
+],
+"telma-h": [
+"Telmisartan",
+"Hydrochlorothiazide"
+],
+"telma h": [
+"Telmisartan",
+"Hydrochlorothiazide"
+],
+"telmikind h": [
+"Telmisartan",
+"Hydrochlorothiazide"
+],
+"telmikind-h": [
+"Telmisartan",
+"Hydrochlorothiazide"
+],
+"telmikindh": [
+"Telmisartan",
+"Hydrochlorothiazide"
+],
+"telma am": [
+"Telmisartan",
+"Amlodipine"
+],
+"telmaam": [
+"Telmisartan",
+"Amlodipine"
+],
+"telma-am": [
+"Telmisartan",
+"Amlodipine"
+],
+"telmikind am": [
+"Telmisartan",
+"Amlodipine"
+],
+"telmikindam": [
+"Telmisartan",
+"Amlodipine"
+],
+"telmikind-am": [
+"Telmisartan",
+"Amlodipine"
+],
+"olmezest h": [
+"Olmesartan",
+"Hydrochlorothiazide"
+],
+"olmezesth": [
+"Olmesartan",
+"Hydrochlorothiazide"
+],
+"olmezest-h": [
+"Olmesartan",
+"Hydrochlorothiazide"
+],
+"losar-h": [
+"Losartan",
+"Hydrochlorothiazide"
+],
+"losar h": [
+"Losartan",
+"Hydrochlorothiazide"
+],
+"losarh": [
+"Losartan",
+"Hydrochlorothiazide"
+],
+"amlokind-at": [
+"Amlodipine",
+"Atenolol"
+],
+"amlokind at": [
+"Amlodipine",
+"Atenolol"
+],
+"amlokindat": [
+"Amlodipine",
+"Atenolol"
+],
+"tenoric": [
+"Atenolol",
+"Chlorthalidone"
+],
+"glycomet gp": [
+"Metformin",
+"Glimepiride"
+],
+"glycomet-gp": [
+"Metformin",
+"Glimepiride"
+],
+"glycometgp": [
+"Metformin",
+"Glimepiride"
+],
+"gemer": [
+"Glimepiride",
+"Metformin"
+],
+"glimisave m": [
+"Glimepiride",
+"Metformin"
+],
+"glimisave-m": [
+"Glimepiride",
+"Metformin"
+],
+"glimisavem": [
+"Glimepiride",
+"Metformin"
+],
+"glizid m": [
+"Gliclazide",
+"Metformin"
+],
+"glizidm": [
+"Gliclazide",
+"Metformin"
+],
+"glizid-m": [
+"Gliclazide",
+"Metformin"
+],
+"janumet": [
+"Sitagliptin",
+"Metformin"
+],
+"istamet": [
+"Sitagliptin",
+"Metformin"
+],
+"galvus-met": [
+"Vildagliptin",
+"Metformin"
+],
+"galvusmet": [
+"Vildagliptin",
+"Metformin"
+],
+"galvus met": [
+"Vildagliptin",
+"Metformin"
+],
+"jalra-m": [
+"Vildagliptin",
+"Metformin"
+],
+"jalram": [
+"Vildagliptin",
+"Metformin"
+],
+"jalra m": [
+"Vildagliptin",
+"Metformin"
+],
+"trajentaduo": [
+"Linagliptin",
+"Metformin"
+],
+"trajenta-duo": [
+"Linagliptin",
+"Metformin"
+],
+"trajenta duo": [
+"Linagliptin",
+"Metformin"
+],
+"oxramet": [
+"Dapagliflozin",
+"Metformin"
+],
+"pioz mf": [
+"Pioglitazone",
+"Metformin"
+],
+"pioz-mf": [
+"Pioglitazone",
+"Metformin"
+],
+"piozmf": [
+"Pioglitazone",
+"Metformin"
+],
+"pan-d": [
+"Pantoprazole",
+"Domperidone"
+],
+"pand": [
+"Pantoprazole",
+"Domperidone"
+],
+"pan d": [
+"Pantoprazole",
+"Domperidone"
+],
+"pantopd": [
+"Pantoprazole",
+"Domperidone"
+],
+"pantop d": [
+"Pantoprazole",
+"Domperidone"
+],
+"pantop-d": [
+"Pantoprazole",
+"Domperidone"
+],
+"rablet d": [
+"Rabeprazole",
+"Domperidone"
+],
+"rablet-d": [
+"Rabeprazole",
+"Domperidone"
+],
+"rabletd": [
+"Rabeprazole",
+"Domperidone"
+],
+"razo d": [
+"Rabeprazole",
+"Domperidone"
+],
+"razod": [
+"Rabeprazole",
+"Domperidone"
+],
+"razo-d": [
+"Rabeprazole",
+"Domperidone"
+],
+"omez-d": [
+"Omeprazole",
+"Domperidone"
+],
+"omez d": [
+"Omeprazole",
+"Domperidone"
+],
+"omezd": [
+"Omeprazole",
+"Domperidone"
+],
+"zerodolp": [
+"Aceclofenac",
+"Acetaminophen"
+],
+"zerodol-p": [
+"Aceclofenac",
+"Acetaminophen"
+],
+"zerodol p": [
+"Aceclofenac",
+"Acetaminophen"
+],
+"zerodol-sp": [
+"Aceclofenac",
+"Acetaminophen",
+"Serratiopeptidase"
+],
+"zerodolsp": [
+"Aceclofenac",
+"Acetaminophen",
+"Serratiopeptidase"
+],
+"zerodol sp": [
+"Aceclofenac",
+"Acetaminophen",
+"Serratiopeptidase"
+],
+"hifenacp": [
+"Aceclofenac",
+"Acetaminophen"
+],
+"hifenac-p": [
+"Aceclofenac",
+"Acetaminophen"
+],
+"hifenac p": [
+"Aceclofenac",
+"Acetaminophen"
+],
+"sumo": [
+"Nimesulide",
+"Acetaminophen"
+],
+"nisep": [
+"Nimesulide",
+"Acetaminophen"
+],
+"nise-p": [
+"Nimesulide",
+"Acetaminophen"
+],
+"nise p": [
+"Nimesulide",
+"Acetaminophen"
+],
+"combiflam": [
+"Ibuprofen",
+"Acetaminophen"
+],
+"flexon": [
+"Ibuprofen",
+"Acetaminophen"
+],
+"ultracet": [
+"Tramadol",
+"Acetaminophen"
+],
+"meftal spas": [
+"Mefenamic acid",
+"Dicyclomine"
+],
+"meftal-spas": [
+"Mefenamic acid",
+"Dicyclomine"
+],
+"meftalspas": [
+"Mefenamic acid",
+"Dicyclomine"
+],
+"cyclopam": [
+"Dicyclomine",
+"Acetaminophen"
+],
+"montair-lc": [
+"Montelukast",
+"Levocetirizine"
+],
+"montairlc": [
+"Montelukast",
+"Levocetirizine"
+],
+"montair lc": [
+"Montelukast",
+"Levocetirizine"
+],
+"monteklc": [
+"Montelukast",
+"Levocetirizine"
+],
+"montek lc": [
+"Montelukast",
+"Levocetirizine"
+],
+"montek-lc": [
+"Montelukast",
+"Levocetirizine"
+],
+"deplatt a": [
+"Clopidogrel",
+"Aspirin"
+],
+"deplatta": [
+"Clopidogrel",
+"Aspirin"
+],
+"deplatt-a": [
+"Clopidogrel",
+"Aspirin"
+],
+"clopilet a": [
+"Clopidogrel",
+"Aspirin"
+],
+"clopileta": [
+"Clopidogrel",
+"Aspirin"
+],
+"clopilet-a": [
+"Clopidogrel",
+"Aspirin"
+],
+"ecosprinav": [
+"Aspirin",
+"Atorvastatin"
+],
+"ecosprin av": [
+"Aspirin",
+"Atorvastatin"
+],
+"ecosprin-av": [
+"Aspirin",
+"Atorvastatin"
+],
+"akt4": [
+"Rifampin",
+"Isoniazid",
+"Pyrazinamide",
+"Ethambutol"
+],
+"akt-4": [
+"Rifampin",
+"Isoniazid",
+"Pyrazinamide",
+"Ethambutol"
+],
+"akt 4": [
+"Rifampin",
+"Isoniazid",
+"Pyrazinamide",
+"Ethambutol"
+],
+"akurit-4": [
+"Rifampin",
+"Isoniazid",
+"Pyrazinamide",
+"Ethambutol"
+],
+"akurit4": [
+"Rifampin",
+"Isoniazid",
+"Pyrazinamide",
+"Ethambutol"
+],
+"akurit 4": [
+"Rifampin",
+"Isoniazid",
+"Pyrazinamide",
+"Ethambutol"
+],
+"forecox": [
+"Rifampin",
+"Isoniazid",
+"Pyrazinamide",
+"Ethambutol"
+],
+"rcinex": [
+"Rifampin",
+"Isoniazid"
+],
+"akurit": [
+"Rifampin",
+"Isoniazid"
+],
+"oroferxt": [
+"Ferrous ascorbate",
+"Folic acid"
+],
+"orofer xt": [
+"Ferrous ascorbate",
+"Folic acid"
+],
+"orofer-xt": [
+"Ferrous ascorbate",
+"Folic acid"
+],
+"foracort": [
+"Formoterol",
+"Budesonide"
+],
+"seroflo": [
+"Salmeterol",
+"Fluticasone"
+],
+"duolin": [
+"Levosalbutamol",
+"Ipratropium"
+],
+"nexito plus": [
+"Escitalopram",
+"Clonazepam"
+],
+"nexito-plus": [
+"Escitalopram",
+"Clonazepam"
+],
+"nexitoplus": [
+"Escitalopram",
+"Clonazepam"
+],
+"norflox tz": [
+"Norfloxacin",
+"Tinidazole"
+],
+"norfloxtz": [
+"Norfloxacin",
+"Tinidazole"
+],
+"norflox-tz": [
+"Norfloxacin",
+"Tinidazole"
+],
+"oflox oz": [
+"Ofloxacin",
+"Ornidazole"
+],
+"ofloxoz": [
+"Ofloxacin",
+"Ornidazole"
+],
+"oflox-oz": [
+"Ofloxacin",
+"Ornidazole"
+],
+"zenfloxoz": [
+"Ofloxacin",
+"Ornidazole"
+],
+"zenflox-oz": [
+"Ofloxacin",
+"Ornidazole"
+],
+"zenflox oz": [
+"Ofloxacin",
+"Ornidazole"
+],
+"urimax-d": [
+"Tamsulosin",
+"Dutasteride"
+],
+"urimaxd": [
+"Tamsulosin",
+"Dutasteride"
+],
+"urimax d": [
+"Tamsulosin",
+"Dutasteride"
+],
+"veltamplus": [
+"Tamsulosin",
+"Dutasteride"
+],
+"veltam-plus": [
+"Tamsulosin",
+"Dutasteride"
+],
+"veltam plus": [
+"Tamsulosin",
+"Dutasteride"
+],
+"rozavelf": [
+"Rosuvastatin",
+"Fenofibrate"
+],
+"rozavel-f": [
+"Rosuvastatin",
+"Fenofibrate"
+],
+"rozavel f": [
+"Rosuvastatin",
+"Fenofibrate"
+],
+"storvas-cv": [
+"Atorvastatin",
+"Clopidogrel",
+"Aspirin"
+],
+"storvascv": [
+"Atorvastatin",
+"Clopidogrel",
+"Aspirin"
+],
+"storvas cv": [
+"Atorvastatin",
+"Clopidogrel",
+"Aspirin"
+]
+}

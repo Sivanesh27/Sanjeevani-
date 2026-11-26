@@ -471,6 +471,27 @@ RULES += [
     ("Calcium / dairy (food)", "Bisphosphonate", "Calcium blocks absorption of oral bisphosphonates (absorption is already under 1%).", "Moderate", "Reduced bone-protection effect", "Take with plain water only, 30-60 minutes before food, drink or calcium.", "No dairy, calcium-fortified drinks or supplements for at least 30-60 minutes after the dose."),
 ]
 
+# ---- v3: India-market expansion (see kb_india.py) ----
+import kb_india
+for _c, _ds in kb_india.EXTEND.items():
+    assert _c in CLASSES, f"kb_india.EXTEND: unknown class {_c}"
+    CLASSES[_c]["drugs"] = CLASSES[_c]["drugs"] + [d for d in _ds if d not in CLASSES[_c]["drugs"]]
+for _c, _info in kb_india.NEW_CLASSES.items():
+    assert _c not in CLASSES, f"kb_india.NEW_CLASSES: duplicate class {_c}"
+    CLASSES[_c] = _info
+for _r in kb_india.RULES:
+    assert _r[0] in CLASSES and _r[1] in CLASSES, f"kb_india.RULES: unknown class in {_r[:2]}"
+RULES += kb_india.RULES
+_all_names = {d for info in CLASSES.values() for d in info["drugs"]}
+assert len(_all_names) == sum(len(i["drugs"]) for i in CLASSES.values()), "a drug appears in two classes"
+for _r in kb_india.DRUG_RULES:
+    assert _r[0] in _all_names and _r[1] in _all_names, f"kb_india.DRUG_RULES: unknown drug in {_r[:2]}"
+for _k, _v in kb_india.FDC.items():
+    for _d in _v:
+        assert _d in _all_names, f"kb_india.FDC[{_k}]: unknown drug {_d}"
+for _k in kb_india.SYNONYMS:
+    assert _k in _all_names, f"kb_india.SYNONYMS: unknown drug {_k}"
+
 # Symmetric expansion (rules apply both directions)
 rule_lookup = {}
 for a, b, mech, sev, effect, mgmt, diet in RULES:
@@ -510,6 +531,18 @@ for ca, cb in itertools.combinations_with_replacement(class_list, 2):
                 "mechanism": mech, "severity": sev, "effect": effect,
                 "management": mgmt, "diet_advice": diet,
             })
+
+# Drug-level rules override class-level rows for the same pair (used where a class rule would be wrong).
+_dr_keys = {frozenset((a, b)) for a, b, *_ in kb_india.DRUG_RULES}
+rows = [r for r in rows if frozenset((r["drug_a"], r["drug_b"])) not in _dr_keys]
+for da, db, mech, sev, effect, mgmt, diet in kb_india.DRUG_RULES:
+    rows.append({
+        "drug_a": da, "drug_b": db,
+        "class_a": drug_to_class[da], "class_b": drug_to_class[db],
+        "tags_a": ";".join(drug_to_tags[da]), "tags_b": ";".join(drug_to_tags[db]),
+        "mechanism": mech, "severity": sev, "effect": effect,
+        "management": mgmt, "diet_advice": diet,
+    })
 
 positive_pairs = set((r["drug_a"], r["drug_b"]) for r in rows) | set((r["drug_b"], r["drug_a"]) for r in rows)
 
@@ -570,9 +603,36 @@ def export(out_dir):
     return len(final), len(drugs), len(inter)
 
 
+def export_backend(backend_data):
+    """Copy KB JSON into the backend and merge brand synonyms / FDC map (existing hand-edited synonyms are kept)."""
+    import os, shutil
+    out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out")
+    for f in ("kb_drugs.json", "kb_interactions.json"):
+        shutil.copy(os.path.join(out, f), os.path.join(backend_data, f))
+    sp = os.path.join(backend_data, "synonyms.json")
+    syn = json.load(open(sp, encoding="utf-8")) if os.path.exists(sp) else {}
+    taken = {s for v in syn.values() for s in v} | {d.lower() for d in drug_to_class}
+    n_syn = 0
+    for name, extra in kb_india.SYNONYMS.items():
+        cur = syn.setdefault(name, [])
+        for s in extra:
+            s = s.lower()
+            if s not in taken:
+                cur.append(s); taken.add(s); n_syn += 1
+    with open(sp, "w", encoding="utf-8") as f:
+        json.dump(syn, f, indent=0, ensure_ascii=False)
+    fdc = kb_india.fdc_variants()
+    with open(os.path.join(backend_data, "fdc.json"), "w", encoding="utf-8") as f:
+        json.dump(fdc, f, indent=0, ensure_ascii=False)
+    return n_syn, sum(len(v) for v in syn.values()), len(kb_india.FDC)
+
+
 if __name__ == "__main__":
     import os, collections
-    out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out")
+    here = os.path.dirname(os.path.abspath(__file__))
+    out = os.path.join(here, "out")
     n, nd, ni = export(out)
     print("pairs", n, "| drugs/foods", nd, "| classes", len(CLASSES), "| interaction rows", ni)
     print(collections.Counter(r["severity"] for r in final))
+    added, total_syn, n_fdc = export_backend(os.path.join(os.path.dirname(here), "backend", "app", "data"))
+    print(f"backend/app/data updated | +{added} brand synonyms (total {total_syn}) | {n_fdc} Indian FDC brands")

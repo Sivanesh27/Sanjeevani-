@@ -134,8 +134,7 @@ def build(owner_dep) -> APIRouter:
 
     def prepare(key, data: dict):
         if key == "medications" and data.get("name"):
-            d = get_kb().resolve(data["name"])
-            data["normalized_name"] = d["name"] if d else None
+            data["normalized_name"] = get_kb().normalized_name(data["name"])
         if key == "conditions" and "condition_key" in data or (key == "conditions" and data.get("name")):
             if not data.get("condition_key") and data.get("name"):
                 data["condition_key"] = guess_condition_key(data["name"])
@@ -210,10 +209,10 @@ def build(owner_dep) -> APIRouter:
         have_a = {norm(a.allergen) for a in db.scalars(select(Allergy).where(Allergy.user_id == o.id))}
         added = {"medications": 0, "conditions": 0, "allergies": 0, "profile_fields": 0}
         for m in body.medications:
-            rec = kb.resolve(m.name); k = norm(rec["name"] if rec else m.name)
+            nn = kb.normalized_name(m.name); k = norm(nn or m.name)
             if k in have_m: continue
             have_m.add(k); added["medications"] += 1
-            db.add(Medication(user_id=o.id, normalized_name=rec["name"] if rec else None, source="report", **m.model_dump()))
+            db.add(Medication(user_id=o.id, normalized_name=nn, source="report", **m.model_dump()))
         for c in body.conditions:
             if norm(c.name) in have_c: continue
             have_c.add(norm(c.name)); added["conditions"] += 1

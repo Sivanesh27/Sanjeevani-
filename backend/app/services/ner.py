@@ -71,7 +71,7 @@ def _compile(kb: KB):
         terms = sorted({t for t in terms if len(t) >= 3}, key=len, reverse=True)
         return re.compile(r"(?<![a-z0-9])(?:" + "|".join(re.escape(t) for t in terms) + r")(?![a-z0-9])", re.I)
     cond_terms = {t: k for k, v in CONDITIONS.items() for t in v["terms"]}
-    kb._ner = {"drug": alt(kb.alias.keys()), "cond": alt(cond_terms.keys()), "cond_map": cond_terms}
+    kb._ner = {"drug": alt(list(kb.alias.keys()) + list(getattr(kb, "fdc", {}).keys())), "cond": alt(cond_terms.keys()), "cond_map": cond_terms}
     return kb._ner
 
 
@@ -146,6 +146,10 @@ def extract(text: str, kb: KB, recognizers=()) -> dict:
     for m in rx["drug"].finditer(low):
         d = kb.resolve(m.group(0), fuzzy=False)
         if d: cands.append((m.start(), m.end(), "FOOD" if d["kind"] == "food" else "MEDICATION", d, 1.0, "lexicon"))
+        elif hasattr(kb, "fdc_components") and (comps := kb.fdc_components(m.group(0))):
+            # Indian fixed-dose combination brand -> one entity whose name lists every component
+            label = " + ".join(c["name"] for c in comps)
+            cands.append((m.start(), m.end(), "MEDICATION", {"name": label, "kind": "drug"}, 1.0, "lexicon"))
     for m in rx["cond"].finditer(low):
         cands.append((m.start(), m.end(), "CONDITION", rx["cond_map"][m.group(0)], 1.0, "lexicon"))
     for s, e, typ, payload, conf, src in sorted(cands, key=lambda c: (-(c[1] - c[0]), c[0])):

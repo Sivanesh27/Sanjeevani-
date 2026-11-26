@@ -252,7 +252,7 @@ def _pk(obj):
 def _post_write(name, obj):
     if name == "medications" and obj.name:
         from ..services.kb import get_kb
-        d = get_kb().resolve(obj.name); obj.normalized_name = d["name"] if d else None
+        obj.normalized_name = get_kb().normalized_name(obj.name)
     if name == "users": obj.email = obj.email.strip().lower()
     if name == "kb_drugs": obj.tags = obj.tags or []; obj.synonyms = obj.synonyms or []
 

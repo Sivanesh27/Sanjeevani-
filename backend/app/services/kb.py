@@ -1,5 +1,5 @@
 """Runtime knowledge base: drugs/foods, curated interaction rules (editable in the admin console) and the ML fallback."""
-import json, os, threading, logging
+import json, os, re, threading, logging
 import numpy as np
 from rapidfuzz import process, fuzz
 from sqlalchemy import select, func
@@ -16,6 +16,26 @@ _kb = None
 
 def norm(s: str) -> str:
     return " ".join((s or "").lower().replace("_", " ").split())
+
+
+# "Tab. Telma 40 mg", "cap omez 20", "inj monocef 1 g", "Dolo-650", "Glycomet GP 2" -> brand stem
+_FORM = re.compile(r"^(?:tab|tabs|tablet|cap|caps|capsule|inj|injection|syp|syrup|susp|t|c)\.?\s+")
+_DOSE = re.compile(r"[\s-]*\d+(?:\.\d+)?(?:\s*/\s*\d+(?:\.\d+)?)*\s*(?:mg|mcg|µg|ug|g|ml|iu|k|units?|%)?\s*$")
+_RELEASE = re.compile(r"[\s-]+(?:sr|er|xr|xl|cr|od|mr|la|ds|forte|plus)$")
+
+
+def _stems(key: str):
+    """Progressively strip dosage-form prefix, strength and release suffix. Yields candidate lookup keys."""
+    seen = []
+    k = key
+    for step in (lambda s: _FORM.sub("", s), lambda s: _DOSE.sub("", s).strip(), lambda s: _RELEASE.sub("", s).strip(), lambda s: _DOSE.sub("", s).strip()):
+        k = step(k)
+        if k and k not in seen and k != key:
+            seen.append(k)
+    return seen
+
+
+FDC_FILE = os.path.join(DATA, "fdc.json")
 
 
 class MLModel:
@@ -56,6 +76,15 @@ class KB:
             self.pairs[frozenset((a, b))] = {"drug_a": r.drug_a, "drug_b": r.drug_b, "severity": r.severity, "mechanism": r.mechanism,
                                              "effect": r.effect, "management": r.management, "diet_advice": r.diet_advice}
         self.alias_keys = [k for k in self.alias if len(k) >= 5]
+        # Indian fixed-dose combinations: brand -> component canonical names (only components present in the KB)
+        self.fdc = {}
+        try:
+            for k, comps in json.load(open(FDC_FILE, encoding="utf-8")).items():
+                keep = [norm(c) for c in comps if norm(c) in self.drugs]
+                if len(keep) >= 2 and norm(k) not in self.alias:
+                    self.fdc[norm(k)] = keep
+        except FileNotFoundError:
+            pass
         try:
             self.ml = MLModel()
         except Exception as e:  # service keeps working on curated rules only
@@ -66,11 +95,46 @@ class KB:
         key = norm(name)
         if key in self.alias:
             return self.drugs[self.alias[key]]
-        if fuzzy and len(key) >= 5 and " " not in key:
-            hit = process.extractOne(key, self.alias_keys, scorer=fuzz.ratio, score_cutoff=88)
-            if hit:
-                return self.drugs[self.alias[hit[0]]]
+        if key in self.fdc:
+            return None  # a combination - use resolve_all()
+        for k in _stems(key):
+            if k in self.fdc:
+                return None  # a combination - use resolve_all()
+            if k in self.alias:
+                return self.drugs[self.alias[k]]
+        if fuzzy:
+            k = (_stems(key) or [key])[-1]
+            if len(k) >= 5 and " " not in k:
+                hit = process.extractOne(k, self.alias_keys, scorer=fuzz.ratio, score_cutoff=88)
+                if hit:
+                    return self.drugs[self.alias[hit[0]]]
         return None
+
+    def fdc_components(self, name: str):
+        key = norm(name)
+        for k in [key] + _stems(key):
+            if k in self.fdc:
+                return [self.drugs[c] for c in self.fdc[k]]
+        return None
+
+    def resolve_all(self, name: str, fuzzy: bool = True):
+        """Like resolve(), but also expands Indian FDC brands ('Telma-H 40') and 'A + B' entries into their components."""
+        d = self.resolve(name, fuzzy)
+        if d:
+            return [d]
+        comps = self.fdc_components(name)
+        if comps:
+            return comps
+        if "+" in name:
+            parts = [self.resolve(p.strip(), fuzzy) for p in name.split("+") if p.strip()]
+            if parts and all(parts):
+                return parts
+        return []
+
+    def normalized_name(self, name: str):
+        """Canonical label stored on a medication row ('Telmisartan + Hydrochlorothiazide' for an FDC), or None."""
+        recs = self.resolve_all(name)
+        return " + ".join(r["name"] for r in recs) if recs else None
 
     def pair(self, a: str, b: str):
         return self.pairs.get(frozenset((norm(a), norm(b))))

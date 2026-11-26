@@ -37,7 +37,7 @@ ml/                    kb_source.py · train.py · kaggle_ingest.py        docs/
 ## Methods (what is actually inside)
 
 ### 1. Knowledge base - the source of truth
-75 drug/food classes, 209 drugs/foods, **138 authored class-level rules** expanded to **1,391 drug-pair records** (mechanism, severity, clinical effect, management, diet advice), plus **~200 brand/generic synonyms including Indian brands** (Dolo, Ecosprin, Glycomet, Telma…). Stored in PostgreSQL and **editable by doctors at runtime**. Built by `ml/kb_source.py` from established clinical pharmacology; it is *not* scraped from DrugBank/Micromedex.
+122 drug/food classes, 368 drugs/foods (India-market generics added in `ml/kb_india.py`), class-level rules plus drug-level overrides expanded to **~3,945 drug-pair records** (mechanism, severity, clinical effect, management, diet advice), **731 brand/generic synonyms including Indian brands** (Dolo, Ecosprin, Glycomet, Telma, Pan, Wysolone…) and **56 Indian fixed-dose combinations** (Telma-H, Glycomet-GP, Pan-D, AKT-4…) that are split into their components (`backend/app/data/fdc.json`). Brand + strength entries such as "Tab. Telma 40 mg" are recognised. Demo data: `backend/scripts/seed_demo.py`; manual test plan: `TESTING.md`. Stored in PostgreSQL and **editable by doctors at runtime**. Built by `ml/kb_source.py` from established clinical pharmacology; it is *not* scraped from DrugBank/Micromedex.
 
 ### 2. Machine learning (fallback only)
 For drug pairs with no curated rule, an **XGBoost** classifier predicts severity (None/Minor/Moderate/Major) from 112 features: shared / union **mechanism tags** (CYP inhibition, QT risk, serotonergic, bleeding, hyperkalaemia…) + class pair. Evaluated honestly:

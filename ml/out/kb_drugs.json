@@ -161,6 +161,94 @@
   "kind": "drug"
  },
  {
+  "name": "Aceclofenac",
+  "class_name": "NSAID",
+  "tags": [
+   "nsaid",
+   "gi_risk",
+   "renal_risk",
+   "bleeding_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Etoricoxib",
+  "class_name": "NSAID",
+  "tags": [
+   "nsaid",
+   "gi_risk",
+   "renal_risk",
+   "bleeding_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Mefenamic acid",
+  "class_name": "NSAID",
+  "tags": [
+   "nsaid",
+   "gi_risk",
+   "renal_risk",
+   "bleeding_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Nimesulide",
+  "class_name": "NSAID",
+  "tags": [
+   "nsaid",
+   "gi_risk",
+   "renal_risk",
+   "bleeding_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Ketorolac",
+  "class_name": "NSAID",
+  "tags": [
+   "nsaid",
+   "gi_risk",
+   "renal_risk",
+   "bleeding_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Piroxicam",
+  "class_name": "NSAID",
+  "tags": [
+   "nsaid",
+   "gi_risk",
+   "renal_risk",
+   "bleeding_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Etodolac",
+  "class_name": "NSAID",
+  "tags": [
+   "nsaid",
+   "gi_risk",
+   "renal_risk",
+   "bleeding_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Lornoxicam",
+  "class_name": "NSAID",
+  "tags": [
+   "nsaid",
+   "gi_risk",
+   "renal_risk",
+   "bleeding_risk"
+  ],
+  "kind": "drug"
+ },
+ {
   "name": "Fluoxetine",
   "class_name": "SSRI",
   "tags": [
@@ -202,6 +290,26 @@
  },
  {
   "name": "Escitalopram",
+  "class_name": "SSRI",
+  "tags": [
+   "serotonergic",
+   "cyp2d6_inhibitor",
+   "qt_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Fluvoxamine",
+  "class_name": "SSRI",
+  "tags": [
+   "serotonergic",
+   "cyp2d6_inhibitor",
+   "qt_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Dapoxetine",
   "class_name": "SSRI",
   "tags": [
    "serotonergic",
@@ -364,6 +472,15 @@
   "kind": "drug"
  },
  {
+  "name": "Roxithromycin",
+  "class_name": "Macrolide antibiotic",
+  "tags": [
+   "cyp3a4_inhibitor",
+   "qt_risk"
+  ],
+  "kind": "drug"
+ },
+ {
   "name": "Ketoconazole",
   "class_name": "Azole antifungal",
   "tags": [
@@ -392,6 +509,15 @@
  },
  {
   "name": "Voriconazole",
+  "class_name": "Azole antifungal",
+  "tags": [
+   "cyp3a4_inhibitor",
+   "qt_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Posaconazole",
   "class_name": "Azole antifungal",
   "tags": [
    "cyp3a4_inhibitor",
@@ -431,6 +557,16 @@
  },
  {
   "name": "Captopril",
+  "class_name": "ACE inhibitor",
+  "tags": [
+   "raas",
+   "hyperkalemia_risk",
+   "renal_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Perindopril",
   "class_name": "ACE inhibitor",
   "tags": [
    "raas",
@@ -480,6 +616,36 @@
   "kind": "drug"
  },
  {
+  "name": "Telmisartan",
+  "class_name": "ARB",
+  "tags": [
+   "raas",
+   "hyperkalemia_risk",
+   "renal_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Olmesartan",
+  "class_name": "ARB",
+  "tags": [
+   "raas",
+   "hyperkalemia_risk",
+   "renal_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Azilsartan",
+  "class_name": "ARB",
+  "tags": [
+   "raas",
+   "hyperkalemia_risk",
+   "renal_risk"
+  ],
+  "kind": "drug"
+ },
+ {
   "name": "Spironolactone",
   "class_name": "Potassium-sparing diuretic",
   "tags": [
@@ -497,6 +663,14 @@
  },
  {
   "name": "Amiloride",
+  "class_name": "Potassium-sparing diuretic",
+  "tags": [
+   "hyperkalemia_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Finerenone",
   "class_name": "Potassium-sparing diuretic",
   "tags": [
    "hyperkalemia_risk"
@@ -553,6 +727,15 @@
  },
  {
   "name": "Indapamide",
+  "class_name": "Thiazide diuretic",
+  "tags": [
+   "hypokalemia_risk",
+   "qt_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Metolazone",
   "class_name": "Thiazide diuretic",
   "tags": [
    "hypokalemia_risk",
@@ -624,6 +807,24 @@
   "kind": "drug"
  },
  {
+  "name": "Nebivolol",
+  "class_name": "Beta blocker",
+  "tags": [
+   "bradycardia_risk",
+   "cyp2d6_substrate"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Labetalol",
+  "class_name": "Beta blocker",
+  "tags": [
+   "bradycardia_risk",
+   "cyp2d6_substrate"
+  ],
+  "kind": "drug"
+ },
+ {
   "name": "Verapamil",
   "class_name": "Non-dihydropyridine CCB",
   "tags": [
@@ -669,6 +870,33 @@
   "kind": "drug"
  },
  {
+  "name": "Cilnidipine",
+  "class_name": "Dihydropyridine CCB",
+  "tags": [
+   "cyp3a4_substrate",
+   "hypotension_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Lercanidipine",
+  "class_name": "Dihydropyridine CCB",
+  "tags": [
+   "cyp3a4_substrate",
+   "hypotension_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Benidipine",
+  "class_name": "Dihydropyridine CCB",
+  "tags": [
+   "cyp3a4_substrate",
+   "hypotension_risk"
+  ],
+  "kind": "drug"
+ },
+ {
   "name": "Diazepam",
   "class_name": "Benzodiazepine",
   "tags": [
@@ -706,6 +934,42 @@
  },
  {
   "name": "Midazolam",
+  "class_name": "Benzodiazepine",
+  "tags": [
+   "cns_depressant",
+   "cyp3a4_substrate"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Etizolam",
+  "class_name": "Benzodiazepine",
+  "tags": [
+   "cns_depressant",
+   "cyp3a4_substrate"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Clobazam",
+  "class_name": "Benzodiazepine",
+  "tags": [
+   "cns_depressant",
+   "cyp3a4_substrate"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Chlordiazepoxide",
+  "class_name": "Benzodiazepine",
+  "tags": [
+   "cns_depressant",
+   "cyp3a4_substrate"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Nitrazepam",
   "class_name": "Benzodiazepine",
   "tags": [
    "cns_depressant",
@@ -765,6 +1029,36 @@
  },
  {
   "name": "Hydrocodone",
+  "class_name": "Opioid",
+  "tags": [
+   "cns_depressant",
+   "respiratory_depression_risk",
+   "serotonergic_partial"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Tapentadol",
+  "class_name": "Opioid",
+  "tags": [
+   "cns_depressant",
+   "respiratory_depression_risk",
+   "serotonergic_partial"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Buprenorphine",
+  "class_name": "Opioid",
+  "tags": [
+   "cns_depressant",
+   "respiratory_depression_risk",
+   "serotonergic_partial"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Pentazocine",
   "class_name": "Opioid",
   "tags": [
    "cns_depressant",
@@ -834,6 +1128,24 @@
   "kind": "drug"
  },
  {
+  "name": "Amisulpride",
+  "class_name": "Antipsychotic (QT risk)",
+  "tags": [
+   "qt_risk",
+   "cns_depressant"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Paliperidone",
+  "class_name": "Antipsychotic (QT risk)",
+  "tags": [
+   "qt_risk",
+   "cns_depressant"
+  ],
+  "kind": "drug"
+ },
+ {
   "name": "Carbamazepine",
   "class_name": "Antiepileptic (enzyme inducer)",
   "tags": [
@@ -861,6 +1173,15 @@
   "kind": "drug"
  },
  {
+  "name": "Oxcarbazepine",
+  "class_name": "Antiepileptic (enzyme inducer)",
+  "tags": [
+   "cyp3a4_inducer",
+   "cyp2c9_inducer"
+  ],
+  "kind": "drug"
+ },
+ {
   "name": "Valproate",
   "class_name": "Antiepileptic (other)",
   "tags": [
@@ -878,6 +1199,22 @@
  },
  {
   "name": "Lamotrigine",
+  "class_name": "Antiepileptic (other)",
+  "tags": [
+   "hepatic_metabolism"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Topiramate",
+  "class_name": "Antiepileptic (other)",
+  "tags": [
+   "hepatic_metabolism"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Lacosamide",
   "class_name": "Antiepileptic (other)",
   "tags": [
    "hepatic_metabolism"
@@ -921,6 +1258,15 @@
   "kind": "drug"
  },
  {
+  "name": "Gliclazide",
+  "class_name": "Sulfonylurea",
+  "tags": [
+   "hypoglycemia_risk",
+   "cyp2c9_substrate"
+  ],
+  "kind": "drug"
+ },
+ {
   "name": "Insulin glargine",
   "class_name": "Insulin",
   "tags": [
@@ -946,6 +1292,30 @@
  },
  {
   "name": "Regular insulin",
+  "class_name": "Insulin",
+  "tags": [
+   "hypoglycemia_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Insulin degludec",
+  "class_name": "Insulin",
+  "tags": [
+   "hypoglycemia_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Insulin detemir",
+  "class_name": "Insulin",
+  "tags": [
+   "hypoglycemia_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "NPH insulin",
   "class_name": "Insulin",
   "tags": [
    "hypoglycemia_risk"
@@ -996,6 +1366,39 @@
  },
  {
   "name": "Methylprednisolone",
+  "class_name": "Corticosteroid",
+  "tags": [
+   "hyperglycemia_risk",
+   "gi_risk",
+   "immunosuppressant",
+   "hypokalemia_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Prednisolone",
+  "class_name": "Corticosteroid",
+  "tags": [
+   "hyperglycemia_risk",
+   "gi_risk",
+   "immunosuppressant",
+   "hypokalemia_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Deflazacort",
+  "class_name": "Corticosteroid",
+  "tags": [
+   "hyperglycemia_risk",
+   "gi_risk",
+   "immunosuppressant",
+   "hypokalemia_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Betamethasone",
   "class_name": "Corticosteroid",
   "tags": [
    "hyperglycemia_risk",
@@ -1116,6 +1519,24 @@
   "kind": "drug"
  },
  {
+  "name": "Rabeprazole",
+  "class_name": "Proton pump inhibitor",
+  "tags": [
+   "cyp2c19_inhibitor",
+   "gastric_ph_dependent_absorption"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Dexlansoprazole",
+  "class_name": "Proton pump inhibitor",
+  "tags": [
+   "cyp2c19_inhibitor",
+   "gastric_ph_dependent_absorption"
+  ],
+  "kind": "drug"
+ },
+ {
   "name": "Ciprofloxacin",
   "class_name": "Fluoroquinolone",
   "tags": [
@@ -1137,6 +1558,26 @@
  },
  {
   "name": "Moxifloxacin",
+  "class_name": "Fluoroquinolone",
+  "tags": [
+   "qt_risk",
+   "cyp1a2_inhibitor",
+   "chelation_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Ofloxacin",
+  "class_name": "Fluoroquinolone",
+  "tags": [
+   "qt_risk",
+   "cyp1a2_inhibitor",
+   "chelation_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Norfloxacin",
   "class_name": "Fluoroquinolone",
   "tags": [
    "qt_risk",
@@ -1349,6 +1790,24 @@
  },
  {
   "name": "Formoterol",
+  "class_name": "Beta-2 agonist bronchodilator",
+  "tags": [
+   "hypokalemia_risk",
+   "arrhythmia_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Levosalbutamol",
+  "class_name": "Beta-2 agonist bronchodilator",
+  "tags": [
+   "hypokalemia_risk",
+   "arrhythmia_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Terbutaline",
   "class_name": "Beta-2 agonist bronchodilator",
   "tags": [
    "hypokalemia_risk",
@@ -1609,6 +2068,33 @@
   "kind": "drug"
  },
  {
+  "name": "Pheniramine",
+  "class_name": "First-gen antihistamine",
+  "tags": [
+   "cns_depressant",
+   "anticholinergic_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Promethazine",
+  "class_name": "First-gen antihistamine",
+  "tags": [
+   "cns_depressant",
+   "anticholinergic_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Cyproheptadine",
+  "class_name": "First-gen antihistamine",
+  "tags": [
+   "cns_depressant",
+   "anticholinergic_risk"
+  ],
+  "kind": "drug"
+ },
+ {
   "name": "Amitriptyline",
   "class_name": "Tricyclic antidepressant",
   "tags": [
@@ -1642,6 +2128,28 @@
   "kind": "drug"
  },
  {
+  "name": "Dosulepin",
+  "class_name": "Tricyclic antidepressant",
+  "tags": [
+   "serotonergic",
+   "qt_risk",
+   "anticholinergic_risk",
+   "cyp2d6_substrate"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Clomipramine",
+  "class_name": "Tricyclic antidepressant",
+  "tags": [
+   "serotonergic",
+   "qt_risk",
+   "anticholinergic_risk",
+   "cyp2d6_substrate"
+  ],
+  "kind": "drug"
+ },
+ {
   "name": "Ondansetron",
   "class_name": "Antiemetic (5-HT3 antagonist)",
   "tags": [
@@ -1652,6 +2160,15 @@
  },
  {
   "name": "Granisetron",
+  "class_name": "Antiemetic (5-HT3 antagonist)",
+  "tags": [
+   "qt_risk",
+   "serotonergic"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Palonosetron",
   "class_name": "Antiemetic (5-HT3 antagonist)",
   "tags": [
    "qt_risk",
@@ -1687,6 +2204,24 @@
   "kind": "drug"
  },
  {
+  "name": "Chlorzoxazone",
+  "class_name": "Muscle relaxant",
+  "tags": [
+   "cns_depressant",
+   "serotonergic_partial"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Methocarbamol",
+  "class_name": "Muscle relaxant",
+  "tags": [
+   "cns_depressant",
+   "serotonergic_partial"
+  ],
+  "kind": "drug"
+ },
+ {
   "name": "Ethinylestradiol/Levonorgestrel",
   "class_name": "Combined oral contraceptive",
   "tags": [
@@ -1697,6 +2232,15 @@
  },
  {
   "name": "Ethinylestradiol/Norethindrone",
+  "class_name": "Combined oral contraceptive",
+  "tags": [
+   "cyp3a4_substrate",
+   "thrombosis_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Ethinylestradiol/Desogestrel",
   "class_name": "Combined oral contraceptive",
   "tags": [
    "cyp3a4_substrate",
@@ -1722,6 +2266,22 @@
  },
  {
   "name": "Fexofenadine",
+  "class_name": "Second-gen antihistamine",
+  "tags": [
+   "cyp3a4_substrate"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Ebastine",
+  "class_name": "Second-gen antihistamine",
+  "tags": [
+   "cyp3a4_substrate"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Rupatadine",
   "class_name": "Second-gen antihistamine",
   "tags": [
    "cyp3a4_substrate"
@@ -1801,6 +2361,15 @@
   "kind": "drug"
  },
  {
+  "name": "Remogliflozin",
+  "class_name": "SGLT2 inhibitor",
+  "tags": [
+   "renal_clearance",
+   "hypoglycemia_risk"
+  ],
+  "kind": "drug"
+ },
+ {
   "name": "Semaglutide",
   "class_name": "GLP-1 agonist",
   "tags": [
@@ -1855,6 +2424,15 @@
   "kind": "drug"
  },
  {
+  "name": "Sucralfate",
+  "class_name": "Antacid",
+  "tags": [
+   "chelation_risk",
+   "gastric_ph_dependent_absorption"
+  ],
+  "kind": "drug"
+ },
+ {
   "name": "Ferrous sulfate",
   "class_name": "Iron supplement",
   "tags": [
@@ -1864,6 +2442,22 @@
  },
  {
   "name": "Ferrous gluconate",
+  "class_name": "Iron supplement",
+  "tags": [
+   "chelation_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Ferrous ascorbate",
+  "class_name": "Iron supplement",
+  "tags": [
+   "chelation_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Ferrous fumarate",
   "class_name": "Iron supplement",
   "tags": [
    "chelation_risk"
@@ -1890,6 +2484,24 @@
  },
  {
   "name": "Solifenacin",
+  "class_name": "Anticholinergic (overactive bladder)",
+  "tags": [
+   "anticholinergic_risk",
+   "cns_depressant"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Darifenacin",
+  "class_name": "Anticholinergic (overactive bladder)",
+  "tags": [
+   "anticholinergic_risk",
+   "cns_depressant"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Trospium",
   "class_name": "Anticholinergic (overactive bladder)",
   "tags": [
    "anticholinergic_risk",
@@ -1943,5 +2555,813 @@
    "calcium_source"
   ],
   "kind": "food"
+ },
+ {
+  "name": "Sitagliptin",
+  "class_name": "DPP-4 inhibitor",
+  "tags": [
+   "hypoglycemia_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Vildagliptin",
+  "class_name": "DPP-4 inhibitor",
+  "tags": [
+   "hypoglycemia_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Teneligliptin",
+  "class_name": "DPP-4 inhibitor",
+  "tags": [
+   "hypoglycemia_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Linagliptin",
+  "class_name": "DPP-4 inhibitor",
+  "tags": [
+   "hypoglycemia_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Saxagliptin",
+  "class_name": "DPP-4 inhibitor",
+  "tags": [
+   "hypoglycemia_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Pioglitazone",
+  "class_name": "Thiazolidinedione",
+  "tags": [
+   "fluid_retention_risk",
+   "cyp2c8_substrate"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Voglibose",
+  "class_name": "Alpha-glucosidase inhibitor",
+  "tags": [
+   "gi_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Acarbose",
+  "class_name": "Alpha-glucosidase inhibitor",
+  "tags": [
+   "gi_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Domperidone",
+  "class_name": "Prokinetic (D2 antagonist)",
+  "tags": [
+   "qt_risk",
+   "cyp3a4_substrate"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Metoclopramide",
+  "class_name": "Prokinetic (D2 antagonist)",
+  "tags": [
+   "qt_risk",
+   "cyp3a4_substrate"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Levosulpiride",
+  "class_name": "Prokinetic (D2 antagonist)",
+  "tags": [
+   "qt_risk",
+   "cyp3a4_substrate"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Itopride",
+  "class_name": "Prokinetic (D2 antagonist)",
+  "tags": [
+   "qt_risk",
+   "cyp3a4_substrate"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Ursodeoxycholic acid",
+  "class_name": "Ursodeoxycholic acid",
+  "tags": [
+   "absorption_sensitive"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Dicyclomine",
+  "class_name": "Antispasmodic (anticholinergic)",
+  "tags": [
+   "anticholinergic_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Hyoscine butylbromide",
+  "class_name": "Antispasmodic (anticholinergic)",
+  "tags": [
+   "anticholinergic_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Drotaverine",
+  "class_name": "Antispasmodic (smooth muscle)",
+  "tags": [
+   "hepatic_metabolism"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Mebeverine",
+  "class_name": "Antispasmodic (smooth muscle)",
+  "tags": [
+   "hepatic_metabolism"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Loperamide",
+  "class_name": "Antidiarrheal (opioid-receptor)",
+  "tags": [
+   "pgp_substrate",
+   "cyp3a4_substrate",
+   "qt_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Metronidazole",
+  "class_name": "Nitroimidazole",
+  "tags": [
+   "cyp2c9_inhibitor",
+   "disulfiram_like"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Ornidazole",
+  "class_name": "Nitroimidazole",
+  "tags": [
+   "cyp2c9_inhibitor",
+   "disulfiram_like"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Tinidazole",
+  "class_name": "Nitroimidazole",
+  "tags": [
+   "cyp2c9_inhibitor",
+   "disulfiram_like"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Amoxicillin",
+  "class_name": "Penicillin antibiotic",
+  "tags": [
+   "renal_clearance"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Amoxicillin/Clavulanate",
+  "class_name": "Penicillin antibiotic",
+  "tags": [
+   "renal_clearance"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Ampicillin",
+  "class_name": "Penicillin antibiotic",
+  "tags": [
+   "renal_clearance"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Cloxacillin",
+  "class_name": "Penicillin antibiotic",
+  "tags": [
+   "renal_clearance"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Piperacillin/Tazobactam",
+  "class_name": "Penicillin antibiotic",
+  "tags": [
+   "renal_clearance"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Cefixime",
+  "class_name": "Cephalosporin",
+  "tags": [
+   "renal_clearance"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Cefuroxime",
+  "class_name": "Cephalosporin",
+  "tags": [
+   "renal_clearance"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Cefpodoxime",
+  "class_name": "Cephalosporin",
+  "tags": [
+   "renal_clearance"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Ceftriaxone",
+  "class_name": "Cephalosporin",
+  "tags": [
+   "renal_clearance"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Cephalexin",
+  "class_name": "Cephalosporin",
+  "tags": [
+   "renal_clearance"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Cefadroxil",
+  "class_name": "Cephalosporin",
+  "tags": [
+   "renal_clearance"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Cotrimoxazole",
+  "class_name": "Sulfonamide antibiotic",
+  "tags": [
+   "hyperkalemia_risk",
+   "cyp2c9_inhibitor",
+   "bone_marrow_suppression_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Linezolid",
+  "class_name": "Oxazolidinone",
+  "tags": [
+   "serotonergic",
+   "maoi_weak",
+   "bone_marrow_suppression_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Meropenem",
+  "class_name": "Carbapenem",
+  "tags": [
+   "renal_clearance",
+   "seizure_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Imipenem/Cilastatin",
+  "class_name": "Carbapenem",
+  "tags": [
+   "renal_clearance",
+   "seizure_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Ertapenem",
+  "class_name": "Carbapenem",
+  "tags": [
+   "renal_clearance",
+   "seizure_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Gentamicin",
+  "class_name": "Aminoglycoside",
+  "tags": [
+   "nephrotoxicity_risk",
+   "ototoxicity_risk",
+   "renal_clearance",
+   "narrow_therapeutic_index"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Amikacin",
+  "class_name": "Aminoglycoside",
+  "tags": [
+   "nephrotoxicity_risk",
+   "ototoxicity_risk",
+   "renal_clearance",
+   "narrow_therapeutic_index"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Vancomycin",
+  "class_name": "Glycopeptide antibiotic",
+  "tags": [
+   "nephrotoxicity_risk",
+   "renal_clearance",
+   "narrow_therapeutic_index"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Nitrofurantoin",
+  "class_name": "Urinary antiseptic",
+  "tags": [
+   "renal_clearance"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Hydroxychloroquine",
+  "class_name": "Antimalarial (quinoline)",
+  "tags": [
+   "qt_risk",
+   "hypoglycemia_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Chloroquine",
+  "class_name": "Antimalarial (quinoline)",
+  "tags": [
+   "qt_risk",
+   "hypoglycemia_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Artemether/Lumefantrine",
+  "class_name": "Antimalarial (artemisinin combination)",
+  "tags": [
+   "qt_risk",
+   "cyp3a4_substrate"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Isoniazid",
+  "class_name": "Antitubercular (Isoniazid)",
+  "tags": [
+   "hepatotoxicity_risk",
+   "cyp2c9_inhibitor"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Pyrazinamide",
+  "class_name": "Antitubercular (other first-line)",
+  "tags": [
+   "hepatotoxicity_risk",
+   "hyperuricemia_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Ethambutol",
+  "class_name": "Antitubercular (other first-line)",
+  "tags": [
+   "hepatotoxicity_risk",
+   "hyperuricemia_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Albendazole",
+  "class_name": "Anthelmintic",
+  "tags": [
+   "hepatic_metabolism",
+   "cyp3a4_substrate"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Ivermectin",
+  "class_name": "Anthelmintic",
+  "tags": [
+   "hepatic_metabolism",
+   "cyp3a4_substrate"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Montelukast",
+  "class_name": "Leukotriene antagonist",
+  "tags": [
+   "cyp2c8_substrate"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Levocetirizine",
+  "class_name": "Second-gen antihistamine (non-CYP)",
+  "tags": [
+   "renal_clearance"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Bilastine",
+  "class_name": "Second-gen antihistamine (non-CYP)",
+  "tags": [
+   "renal_clearance"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Desloratadine",
+  "class_name": "Second-gen antihistamine (non-CYP)",
+  "tags": [
+   "renal_clearance"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Tiotropium",
+  "class_name": "Inhaled anticholinergic (LAMA/SAMA)",
+  "tags": [
+   "anticholinergic_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Ipratropium",
+  "class_name": "Inhaled anticholinergic (LAMA/SAMA)",
+  "tags": [
+   "anticholinergic_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Glycopyrronium",
+  "class_name": "Inhaled anticholinergic (LAMA/SAMA)",
+  "tags": [
+   "anticholinergic_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Budesonide",
+  "class_name": "Inhaled corticosteroid",
+  "tags": [
+   "cyp3a4_substrate"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Fluticasone",
+  "class_name": "Inhaled corticosteroid",
+  "tags": [
+   "cyp3a4_substrate"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Beclomethasone",
+  "class_name": "Inhaled corticosteroid",
+  "tags": [
+   "cyp3a4_substrate"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Doxofylline",
+  "class_name": "Xanthine (low-interaction)",
+  "tags": [
+   "hepatic_metabolism"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Acebrophylline",
+  "class_name": "Xanthine (low-interaction)",
+  "tags": [
+   "hepatic_metabolism"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Tamsulosin",
+  "class_name": "Alpha-1 blocker",
+  "tags": [
+   "hypotension_risk",
+   "cyp3a4_substrate"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Alfuzosin",
+  "class_name": "Alpha-1 blocker",
+  "tags": [
+   "hypotension_risk",
+   "cyp3a4_substrate"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Silodosin",
+  "class_name": "Alpha-1 blocker",
+  "tags": [
+   "hypotension_risk",
+   "cyp3a4_substrate"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Prazosin",
+  "class_name": "Alpha-1 blocker",
+  "tags": [
+   "hypotension_risk",
+   "cyp3a4_substrate"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Terazosin",
+  "class_name": "Alpha-1 blocker",
+  "tags": [
+   "hypotension_risk",
+   "cyp3a4_substrate"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Finasteride",
+  "class_name": "5-alpha reductase inhibitor",
+  "tags": [
+   "teratogenic"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Dutasteride",
+  "class_name": "5-alpha reductase inhibitor",
+  "tags": [
+   "teratogenic"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Pregabalin",
+  "class_name": "Gabapentinoid",
+  "tags": [
+   "cns_depressant",
+   "renal_clearance"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Gabapentin",
+  "class_name": "Gabapentinoid",
+  "tags": [
+   "cns_depressant",
+   "renal_clearance"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Mirtazapine",
+  "class_name": "Sedating antidepressant",
+  "tags": [
+   "serotonergic",
+   "cns_depressant",
+   "qt_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Trazodone",
+  "class_name": "Sedating antidepressant",
+  "tags": [
+   "serotonergic",
+   "cns_depressant",
+   "qt_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Bupropion",
+  "class_name": "Bupropion",
+  "tags": [
+   "cyp2d6_inhibitor",
+   "seizure_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Aripiprazole",
+  "class_name": "Antipsychotic (low QT risk)",
+  "tags": [
+   "cyp3a4_substrate",
+   "cyp2d6_substrate"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Ranolazine",
+  "class_name": "Ranolazine",
+  "tags": [
+   "qt_risk",
+   "cyp3a4_substrate",
+   "pgp_inhibitor"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Ivabradine",
+  "class_name": "Ivabradine",
+  "tags": [
+   "bradycardia_risk",
+   "cyp3a4_substrate",
+   "teratogenic"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Nicorandil",
+  "class_name": "Nicorandil",
+  "tags": [
+   "vasodilator",
+   "hypotension_risk",
+   "gi_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Trimetazidine",
+  "class_name": "Trimetazidine",
+  "tags": [
+   "renal_clearance"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Sacubitril/Valsartan",
+  "class_name": "ARNI",
+  "tags": [
+   "raas",
+   "hyperkalemia_risk",
+   "renal_risk",
+   "hypotension_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Cilostazol",
+  "class_name": "Antiplatelet (PDE3 inhibitor)",
+  "tags": [
+   "bleeding_risk",
+   "cyp3a4_substrate"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Tranexamic acid",
+  "class_name": "Antifibrinolytic",
+  "tags": [
+   "thrombosis_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Azathioprine",
+  "class_name": "Antimetabolite immunosuppressant",
+  "tags": [
+   "bone_marrow_suppression_risk",
+   "immunosuppressant"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Mycophenolate",
+  "class_name": "Antimetabolite immunosuppressant",
+  "tags": [
+   "bone_marrow_suppression_risk",
+   "immunosuppressant"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Cholecalciferol",
+  "class_name": "Vitamin D analogue",
+  "tags": [
+   "hypercalcemia_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Calcitriol",
+  "class_name": "Vitamin D analogue",
+  "tags": [
+   "hypercalcemia_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Alfacalcidol",
+  "class_name": "Vitamin D analogue",
+  "tags": [
+   "hypercalcemia_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Methylcobalamin",
+  "class_name": "Vitamin B supplement",
+  "tags": [],
+  "kind": "drug"
+ },
+ {
+  "name": "Folic acid",
+  "class_name": "Vitamin B supplement",
+  "tags": [],
+  "kind": "drug"
+ },
+ {
+  "name": "Serratiopeptidase",
+  "class_name": "Proteolytic enzyme",
+  "tags": [
+   "bleeding_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Garlic supplement",
+  "class_name": "Herbal supplement (antiplatelet effect)",
+  "tags": [
+   "bleeding_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Ginkgo biloba",
+  "class_name": "Herbal supplement (antiplatelet effect)",
+  "tags": [
+   "bleeding_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Curcumin (turmeric) supplement",
+  "class_name": "Herbal supplement (antiplatelet effect)",
+  "tags": [
+   "bleeding_risk"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Ashwagandha",
+  "class_name": "Herbal supplement (Ashwagandha)",
+  "tags": [
+   "cns_depressant",
+   "thyroid_active"
+  ],
+  "kind": "drug"
+ },
+ {
+  "name": "Guggul",
+  "class_name": "Herbal supplement (Guggul)",
+  "tags": [
+   "absorption_sensitive",
+   "thyroid_active"
+  ],
+  "kind": "drug"
  }
 ]

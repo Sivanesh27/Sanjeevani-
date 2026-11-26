@@ -7,7 +7,12 @@
 "calpol",
 "tylenol",
 "panadol",
-"pcm"
+"pcm",
+"pacimol",
+"fepanil",
+"metacin",
+"paracip",
+"p-650"
 ],
 "Aspirin": [
 "ecosprin",
@@ -18,7 +23,8 @@
 "Ibuprofen": [
 "brufen",
 "advil",
-"motrin"
+"motrin",
+"ibugesic"
 ],
 "Naproxen": [
 "aleve",
@@ -26,7 +32,8 @@
 ],
 "Diclofenac": [
 "voveran",
-"voltaren"
+"voltaren",
+"dynapar"
 ],
 "Celecoxib": [
 "celebrex"
@@ -37,7 +44,9 @@
 "Warfarin": [
 "coumadin",
 "jantoven",
-"warfarin sodium"
+"warfarin sodium",
+"warf",
+"uniwarfin"
 ],
 "Acenocoumarol": [
 "acitrom",
@@ -62,26 +71,34 @@
 "Clopidogrel": [
 "plavix",
 "clopilet",
-"deplatt"
+"deplatt",
+"clopitab",
+"ceruvin"
 ],
 "Ticagrelor": [
 "brilinta",
-"brilique"
+"brilique",
+"axcer"
 ],
 "Prasugrel": [
 "effient"
 ],
 "Fluoxetine": [
-"prozac"
+"prozac",
+"fludac"
 ],
 "Sertraline": [
-"zoloft"
+"zoloft",
+"serta",
+"daxid",
+"serlift"
 ],
 "Citalopram": [
 "celexa"
 ],
 "Paroxetine": [
-"paxil"
+"paxil",
+"paxidep"
 ],
 "Escitalopram": [
 "lexapro",
@@ -89,10 +106,14 @@
 "cipralex"
 ],
 "Venlafaxine": [
-"effexor"
+"effexor",
+"venlor",
+"veniz"
 ],
 "Duloxetine": [
-"cymbalta"
+"cymbalta",
+"duzela",
+"dulane"
 ],
 "Desvenlafaxine": [
 "pristiq"
@@ -123,21 +144,27 @@
 "Atorvastatin": [
 "lipitor",
 "atorva",
-"storvas"
+"storvas",
+"atorlip",
+"tonact",
+"aztor"
 ],
 "Lovastatin": [
 "mevacor"
 ],
 "Rosuvastatin": [
 "crestor",
-"rosuvas"
+"rosuvas",
+"rozavel",
+"rozat"
 ],
 "Pravastatin": [
 "pravachol"
 ],
 "Clarithromycin": [
 "biaxin",
-"klacid"
+"klacid",
+"claribid"
 ],
 "Erythromycin": [
 "erythrocin"
@@ -151,10 +178,14 @@
 "nizoral"
 ],
 "Itraconazole": [
-"sporanox"
+"sporanox",
+"itaspor",
+"canditral"
 ],
 "Fluconazole": [
-"diflucan"
+"diflucan",
+"forcan",
+"zocon"
 ],
 "Voriconazole": [
 "vfend"
@@ -179,7 +210,8 @@
 "Losartan": [
 "cozaar",
 "losar",
-"repace"
+"repace",
+"losacar"
 ],
 "Valsartan": [
 "diovan"
@@ -231,19 +263,26 @@
 "Metoprolol": [
 "lopressor",
 "toprol",
-"metolar"
+"metolar",
+"met xl",
+"metpure",
+"seloken"
 ],
 "Atenolol": [
-"tenormin"
+"tenormin",
+"aten"
 ],
 "Propranolol": [
-"inderal"
+"inderal",
+"ciplar"
 ],
 "Bisoprolol": [
 "concor"
 ],
 "Carvedilol": [
-"coreg"
+"coreg",
+"cardivas",
+"carca"
 ],
 "Verapamil": [
 "calan",
@@ -256,7 +295,9 @@
 "norvasc",
 "amlong",
 "amlodac",
-"stamlo"
+"stamlo",
+"amlokind",
+"amlopress"
 ],
 "Nifedipine": [
 "adalat",
@@ -266,19 +307,24 @@
 "plendil"
 ],
 "Diazepam": [
-"valium"
+"valium",
+"calmpose"
 ],
 "Alprazolam": [
 "xanax",
-"alprax"
+"alprax",
+"restyl"
 ],
 "Lorazepam": [
-"ativan"
+"ativan",
+"larpose"
 ],
 "Clonazepam": [
 "klonopin",
 "rivotril",
-"clonotril"
+"clonotril",
+"lonazep",
+"petril"
 ],
 "Midazolam": [
 "versed"
@@ -292,7 +338,8 @@
 "Tramadol": [
 "ultram",
 "tramazac",
-"contramal"
+"contramal",
+"domadol"
 ],
 "Fentanyl": [
 "duragesic"
@@ -305,7 +352,8 @@
 ],
 "Zolpidem": [
 "ambien",
-"zolfresh"
+"zolfresh",
+"nitrest"
 ],
 "Zopiclone": [
 "imovane"
@@ -314,26 +362,33 @@
 "lunesta"
 ],
 "Haloperidol": [
-"haldol"
+"haldol",
+"serenace"
 ],
 "Ziprasidone": [
 "geodon"
 ],
 "Quetiapine": [
-"seroquel"
+"seroquel",
+"qutipin"
 ],
 "Risperidone": [
 "risperdal",
-"risdone"
+"risdone",
+"sizodon"
 ],
 "Olanzapine": [
-"zyprexa"
+"zyprexa",
+"oleanz"
 ],
 "Clozapine": [
-"clozaril"
+"clozaril",
+"sizopin"
 ],
 "Carbamazepine": [
-"tegretol"
+"tegretol",
+"tegrital",
+"mazetol"
 ],
 "Phenytoin": [
 "dilantin",
@@ -348,20 +403,26 @@
 "valparin",
 "epilex",
 "sodium valproate",
-"valproic acid"
+"valproic acid",
+"encorate"
 ],
 "Levetiracetam": [
 "keppra",
-"levipil"
+"levipil",
+"levera"
 ],
 "Lamotrigine": [
 "lamictal",
-"lamitor"
+"lamitor",
+"lametec"
 ],
 "Metformin": [
 "glucophage",
 "glycomet",
-"metformin hydrochloride"
+"metformin hydrochloride",
+"glyciphage",
+"gluformin",
+"obimet"
 ],
 "Glipizide": [
 "glucotrol"
@@ -373,7 +434,9 @@
 ],
 "Glimepiride": [
 "amaryl",
-"glimestar"
+"glimestar",
+"glimy",
+"glimisave"
 ],
 "Insulin glargine": [
 "lantus",
@@ -390,7 +453,9 @@
 "Regular insulin": [
 "actrapid",
 "humulin r",
-"insulin regular"
+"insulin regular",
+"huminsulin r",
+"mixtard"
 ],
 "Prednisone": [
 "deltasone"
@@ -404,21 +469,30 @@
 ],
 "Methylprednisolone": [
 "medrol",
-"solu-medrol"
+"solu-medrol",
+"depomedrol"
 ],
 "Cyclosporine": [
 "sandimmune",
-"neoral"
+"neoral",
+"panimun",
+"ciclosporin"
 ],
 "Tacrolimus": [
-"prograf"
+"prograf",
+"pangraf"
 ],
 "Sildenafil": [
 "viagra",
-"revatio"
+"revatio",
+"penegra",
+"manforce",
+"suhagra"
 ],
 "Tadalafil": [
-"cialis"
+"cialis",
+"megalis",
+"tadacip"
 ],
 "Vardenafil": [
 "levitra"
@@ -439,33 +513,43 @@
 ],
 "Omeprazole": [
 "prilosec",
-"omez"
+"omez",
+"ocid"
 ],
 "Esomeprazole": [
 "nexium",
-"nexpro"
+"nexpro",
+"esoz"
 ],
 "Pantoprazole": [
 "protonix",
-"pantocid"
+"pantocid",
+"pan",
+"pan 40",
+"pantop",
+"pantodac"
 ],
 "Lansoprazole": [
 "prevacid"
 ],
 "Ciprofloxacin": [
 "cipro",
-"ciplox"
+"ciplox",
+"cifran"
 ],
 "Levofloxacin": [
 "levaquin",
-"levoflox"
+"levoflox",
+"glevo",
+"tavanic"
 ],
 "Moxifloxacin": [
 "avelox"
 ],
 "Doxycycline": [
 "vibramycin",
-"doxy"
+"doxy",
+"doxt"
 ],
 "Minocycline": [
 "minocin"
@@ -475,16 +559,21 @@
 "eltroxin",
 "thyronorm",
 "thyroxine",
-"l-thyroxine"
+"l-thyroxine",
+"thyrox",
+"lethyrox"
 ],
 "Lithium carbonate": [
 "lithium",
 "lithosun",
-"priadel"
+"priadel",
+"licab"
 ],
 "Methotrexate": [
 "mtx",
-"trexall"
+"trexall",
+"folitrax",
+"imutrex"
 ],
 "Gemfibrozil": [
 "lopid"
@@ -507,7 +596,8 @@
 ],
 "Amiodarone": [
 "cordarone",
-"pacerone"
+"pacerone",
+"tachyra"
 ],
 "Dronedarone": [
 "multaq"
@@ -572,10 +662,12 @@
 ],
 "Febuxostat": [
 "uloric",
-"febutaz"
+"febutaz",
+"zurig"
 ],
 "Colchicine": [
-"colcrys"
+"colcrys",
+"zycolchin"
 ],
 "Ritonavir": [
 "norvir"
@@ -649,7 +741,8 @@
 ],
 "Tizanidine": [
 "zanaflex",
-"tizan"
+"tizan",
+"sirdalud"
 ],
 "Ethinylestradiol/Levonorgestrel": [
 "combined oral contraceptive",
@@ -661,7 +754,9 @@
 ],
 "Cetirizine": [
 "zyrtec",
-"cetzine"
+"cetzine",
+"alerid",
+"okacet"
 ],
 "Loratadine": [
 "claritin",
@@ -688,11 +783,13 @@
 "famvir"
 ],
 "Empagliflozin": [
-"jardiance"
+"jardiance",
+"gibtulio"
 ],
 "Dapagliflozin": [
 "farxiga",
-"forxiga"
+"forxiga",
+"oxra"
 ],
 "Canagliflozin": [
 "invokana"
@@ -732,10 +829,12 @@
 "fergon"
 ],
 "Oxybutynin": [
-"ditropan"
+"ditropan",
+"oxyspas"
 ],
 "Tolterodine": [
-"detrol"
+"detrol",
+"roliten"
 ],
 "Solifenacin": [
 "vesicare"
@@ -774,5 +873,561 @@
 "yoghurt",
 "paneer",
 "dairy"
+],
+"Aceclofenac": [
+"zerodol",
+"hifenac",
+"aceclo"
+],
+"Etoricoxib": [
+"nucoxia",
+"etoshine",
+"arcoxia"
+],
+"Mefenamic acid": [
+"meftal",
+"ponstan"
+],
+"Nimesulide": [
+"nise",
+"nimulid"
+],
+"Ketorolac": [
+"toradol",
+"ketorol"
+],
+"Piroxicam": [
+"dolonex",
+"feldene"
+],
+"Tapentadol": [
+"tapal",
+"nucynta"
+],
+"Pentazocine": [
+"fortwin"
+],
+"Telmisartan": [
+"telma",
+"telmikind",
+"telsar",
+"telvas",
+"micardis"
+],
+"Olmesartan": [
+"olmezest",
+"olmy",
+"benicar",
+"olsar"
+],
+"Azilsartan": [
+"azilsart"
+],
+"Cilnidipine": [
+"cilacar",
+"cinod"
+],
+"Lercanidipine": [
+"lercadip"
+],
+"Nebivolol": [
+"nebicard",
+"nebistar",
+"nodon"
+],
+"Labetalol": [
+"labebet"
+],
+"Perindopril": [
+"coversyl"
+],
+"Metolazone": [
+"metoz"
+],
+"Cilostazol": [
+"pletoz"
+],
+"Nicorandil": [
+"nikoran",
+"korandil"
+],
+"Ivabradine": [
+"ivabrad",
+"bradia"
+],
+"Ranolazine": [
+"ranozex",
+"ranexa"
+],
+"Trimetazidine": [
+"flavedon"
+],
+"Sacubitril/Valsartan": [
+"vymada",
+"entresto",
+"sacubitril valsartan"
+],
+"Tranexamic acid": [
+"trapic",
+"pause 500",
+"txa"
+],
+"Gliclazide": [
+"diamicron",
+"glizid",
+"reclide"
+],
+"Sitagliptin": [
+"januvia",
+"istavel"
+],
+"Vildagliptin": [
+"galvus",
+"jalra",
+"zomelis"
+],
+"Teneligliptin": [
+"tenepride",
+"teneza"
+],
+"Linagliptin": [
+"trajenta"
+],
+"Saxagliptin": [
+"onglyza"
+],
+"Pioglitazone": [
+"pioz",
+"actos",
+"pioglar"
+],
+"Voglibose": [
+"volix"
+],
+"Acarbose": [
+"glucobay"
+],
+"Remogliflozin": [
+"remo",
+"remozen"
+],
+"Insulin degludec": [
+"tresiba"
+],
+"Insulin detemir": [
+"levemir"
+],
+"NPH insulin": [
+"insulatard",
+"isophane insulin",
+"huminsulin n"
+],
+"Rabeprazole": [
+"rablet",
+"razo",
+"rabicip",
+"happi"
+],
+"Dexlansoprazole": [
+"dexilant"
+],
+"Domperidone": [
+"domstal",
+"vomistop"
+],
+"Metoclopramide": [
+"perinorm",
+"reglan"
+],
+"Levosulpiride": [
+"levosiz"
+],
+"Itopride": [
+"ganaton"
+],
+"Ursodeoxycholic acid": [
+"udiliv",
+"ursocol",
+"ursodiol",
+"udca"
+],
+"Sucralfate": [
+"sucrafil"
+],
+"Dicyclomine": [
+"dicycloverine"
+],
+"Hyoscine butylbromide": [
+"buscopan"
+],
+"Drotaverine": [
+"drotin"
+],
+"Mebeverine": [
+"colospa"
+],
+"Loperamide": [
+"imodium",
+"eldoper"
+],
+"Cefixime": [
+"taxim-o",
+"mahacef"
+],
+"Cefuroxime": [
+"ceftum",
+"zinnat"
+],
+"Cefpodoxime": [
+"cepodem"
+],
+"Ceftriaxone": [
+"monocef",
+"oframax"
+],
+"Cephalexin": [
+"sporidex",
+"phexin",
+"cefalexin"
+],
+"Cefadroxil": [
+"droxyl"
+],
+"Amoxicillin": [
+"mox",
+"novamox",
+"amoxycillin"
+],
+"Amoxicillin/Clavulanate": [
+"augmentin",
+"moxikind-cv",
+"clavam",
+"co-amoxiclav",
+"amoxicillin clavulanate",
+"amoxyclav"
+],
+"Ampicillin": [
+"roscillin"
+],
+"Piperacillin/Tazobactam": [
+"piptaz",
+"tazact",
+"pip-taz"
+],
+"Ofloxacin": [
+"zanocin",
+"oflox"
+],
+"Norfloxacin": [
+"norflox"
+],
+"Metronidazole": [
+"flagyl",
+"metrogyl"
+],
+"Ornidazole": [
+"dazolic"
+],
+"Tinidazole": [
+"tiniba",
+"fasigyn"
+],
+"Cotrimoxazole": [
+"septran",
+"bactrim",
+"co-trimoxazole",
+"trimethoprim sulfamethoxazole",
+"sulfamethoxazole trimethoprim"
+],
+"Nitrofurantoin": [
+"martifur",
+"niftran"
+],
+"Linezolid": [
+"lizolid",
+"linospan"
+],
+"Meropenem": [
+"meronem"
+],
+"Gentamicin": [
+"genticyn"
+],
+"Amikacin": [
+"mikacin"
+],
+"Vancomycin": [
+"vancocin"
+],
+"Roxithromycin": [
+"roxid"
+],
+"Hydroxychloroquine": [
+"hcqs",
+"plaquenil",
+"hcq"
+],
+"Chloroquine": [
+"lariago",
+"resochin"
+],
+"Artemether/Lumefantrine": [
+"lumerax",
+"coartem",
+"artemether lumefantrine"
+],
+"Isoniazid": [
+"inh",
+"isonex"
+],
+"Pyrazinamide": [
+"pyzina"
+],
+"Ethambutol": [
+"combutol",
+"myambutol"
+],
+"Albendazole": [
+"zentel",
+"bandy"
+],
+"Ivermectin": [
+"ivecop"
+],
+"Posaconazole": [
+"noxafil"
+],
+"Montelukast": [
+"montair",
+"montek",
+"singulair",
+"romilast"
+],
+"Levocetirizine": [
+"levocet",
+"xyzal"
+],
+"Bilastine": [
+"bilaxten"
+],
+"Ebastine": [
+"ebast"
+],
+"Rupatadine": [
+"rupanex"
+],
+"Pheniramine": [
+"avil"
+],
+"Promethazine": [
+"phenergan"
+],
+"Cyproheptadine": [
+"periactin"
+],
+"Levosalbutamol": [
+"levolin"
+],
+"Terbutaline": [
+"bricanyl"
+],
+"Tiotropium": [
+"tiova",
+"spiriva"
+],
+"Ipratropium": [
+"ipravent",
+"atrovent"
+],
+"Budesonide": [
+"budecort",
+"pulmicort"
+],
+"Fluticasone": [
+"flixotide",
+"flomist"
+],
+"Beclomethasone": [
+"beclate"
+],
+"Doxofylline": [
+"doxolin"
+],
+"Acebrophylline": [
+"ab-phylline"
+],
+"Prednisolone": [
+"wysolone",
+"omnacortil"
+],
+"Deflazacort": [
+"defcort"
+],
+"Betamethasone": [
+"betnesol"
+],
+"Dapoxetine": [
+"duratia"
+],
+"Mirtazapine": [
+"mirtaz",
+"remeron"
+],
+"Trazodone": [
+"desyrel"
+],
+"Bupropion": [
+"wellbutrin",
+"bupron"
+],
+"Dosulepin": [
+"prothiaden",
+"dothiepin"
+],
+"Clomipramine": [
+"clofranil",
+"anafranil"
+],
+"Etizolam": [
+"etizola",
+"etilaam"
+],
+"Clobazam": [
+"frisium",
+"lobazam"
+],
+"Chlordiazepoxide": [
+"librium"
+],
+"Nitrazepam": [
+"nitravet",
+"nitrosun"
+],
+"Aripiprazole": [
+"arpizol",
+"abilify"
+],
+"Amisulpride": [
+"amipride"
+],
+"Paliperidone": [
+"invega"
+],
+"Oxcarbazepine": [
+"oxetol",
+"trileptal"
+],
+"Topiramate": [
+"topamac",
+"topamax"
+],
+"Lacosamide": [
+"lacosam"
+],
+"Pregabalin": [
+"pregalin",
+"lyrica"
+],
+"Gabapentin": [
+"gabapin",
+"neurontin"
+],
+"Methocarbamol": [
+"robinax"
+],
+"Tamsulosin": [
+"urimax",
+"contiflo",
+"veltam"
+],
+"Alfuzosin": [
+"alfoo"
+],
+"Silodosin": [
+"silodal",
+"rapilif",
+"silofast"
+],
+"Prazosin": [
+"minipress",
+"prazopress"
+],
+"Terazosin": [
+"hytrin"
+],
+"Finasteride": [
+"finax",
+"finpecia",
+"proscar"
+],
+"Dutasteride": [
+"dutas",
+"avodart"
+],
+"Azathioprine": [
+"azoran",
+"imuran"
+],
+"Mycophenolate": [
+"cellcept",
+"mycept",
+"mycophenolate mofetil",
+"mmf"
+],
+"Ferrous ascorbate": [
+"orofer"
+],
+"Ferrous fumarate": [
+"livogen"
+],
+"Cholecalciferol": [
+"d-rise",
+"uprise d3",
+"calcirol",
+"vitamin d3 sachet"
+],
+"Calcitriol": [
+"rocaltrol"
+],
+"Alfacalcidol": [
+"one-alpha"
+],
+"Methylcobalamin": [
+"mecobalamin",
+"methycobal"
+],
+"Folic acid": [
+"folvite"
+],
+"Ethinylestradiol/Desogestrel": [
+"novelon",
+"femilon"
+],
+"Serratiopeptidase": [
+"serrapeptase",
+"serratiopeptidase enzyme"
+],
+"Garlic supplement": [
+"garlic pearls",
+"garlic capsule",
+"garlic capsules"
+],
+"Ginkgo biloba": [
+"ginkgo"
+],
+"Curcumin (turmeric) supplement": [
+"curcumin",
+"turmeric capsule",
+"turmeric capsules",
+"haldi capsule"
+],
+"Ashwagandha": [
+"withania",
+"withania somnifera",
+"ashwagandha churna"
+],
+"Guggul": [
+"guggulu",
+"commiphora mukul"
 ]
 }

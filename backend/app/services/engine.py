@@ -74,7 +74,7 @@ FACTORS = [
     (("heart_disease", "heart_failure"), {"qt_risk", "arrhythmia_risk", "bradycardia_risk"}, 10, "Heart disease", "Existing heart disease makes rhythm and heart-rate effects more dangerous."),
     (("diabetes",), {"hypoglycemia_risk", "hyperglycemia_risk"}, 8, "Diabetes", "Blood-sugar swings are harder to control with this combination."),
     (("asthma_copd",), {"arrhythmia_risk", "bradycardia_risk", "cns_depressant", "respiratory_depression_risk"}, 8, "Asthma / COPD", "Breathing problems increase sensitivity to sedatives and rate-slowing drugs."),
-    (("seizure_disorder",), {"cns_depressant", "narrow_therapeutic_index"}, 6, "Seizure disorder", "Interacting drugs can destabilise seizure control."),
+    (("seizure_disorder",), {"cns_depressant", "narrow_therapeutic_index", "seizure_risk"}, 6, "Seizure disorder", "Interacting drugs can destabilise seizure control."),
     (("osteoporosis",), {"absorption_sensitive", "chelation_risk"}, 5, "Osteoporosis", "Bone medicines are easily blocked by co-administered drugs and foods."),
     (("immunocompromised",), {"bone_marrow_suppression_risk", "immunosuppressant"}, 8, "Weakened immunity", "Blood-count and infection risks are amplified."),
     (("peptic_ulcer_history",), {"gi_risk", "bleeding_risk"}, 12, "Past ulcer / GI bleed", "A previous ulcer or bleed makes a new bleed much more likely."),
@@ -173,6 +173,25 @@ PRECAUTIONS = [  # (match, condition key | callable(ctx), level, message, advice
     (_m(names=["Glyburide"]), "elderly", "High", "Glyburide causes prolonged low blood sugar in older adults.", "Ask about a safer diabetes medicine."),
     (_m(["Sulfonylurea"]), "renal_impairment", "Moderate", "Reduced kidney function prolongs sulfonylurea action - hypoglycemia risk.", "Monitor glucose."),
     (_m(["Opioid"]), "renal_impairment", "Moderate", "Some opioid metabolites accumulate in kidney disease.", "Use lowest dose; watch for drowsiness."),
+    # ---- India-market expansion
+    (_m(["ARNI"]), "pregnancy", "Critical", "Sacubitril/valsartan can harm an unborn baby.", "Contact your doctor immediately; it is normally stopped in pregnancy."),
+    (_m(["Ivabradine"]), "pregnancy", "Critical", "Ivabradine can harm an unborn baby.", "Contact your doctor immediately."),
+    (_m(["5-alpha reductase inhibitor"]), "pregnancy", "High", "Finasteride/dutasteride can affect a male baby's development; pregnant women should not even handle broken tablets.", "Avoid contact; tell your doctor."),
+    (_m(["Sulfonamide antibiotic"]), "pregnancy", "High", "Co-trimoxazole is generally avoided in the first trimester and near delivery.", "Ask your obstetrician for an alternative."),
+    (_m(["Aminoglycoside"]), "pregnancy", "High", "Aminoglycosides can damage the baby's hearing.", "Only under specialist advice."),
+    (_m(names=["Valproate"]), "pregnancy", "Critical", "Valproate causes serious birth defects and developmental problems.", "Do not stop suddenly - see your neurologist urgently to switch safely."),
+    (_m(["Thiazolidinedione"]), "heart_failure", "Critical", "Pioglitazone causes fluid retention and can worsen heart failure.", "Contraindicated in heart failure - ask your doctor about alternatives."),
+    (_m(names=["Saxagliptin"]), "heart_failure", "Moderate", "Saxagliptin has been linked to heart-failure hospitalisation.", "Ask whether another gliptin is better for you."),
+    (_m(["Gabapentinoid"]), "renal_impairment", "Moderate", "Pregabalin and gabapentin build up when kidney function is low.", "The dose usually needs reducing - ask your doctor."),
+    (_m(["Gabapentinoid", "Alpha-1 blocker"]), "elderly", "Moderate", "Dizziness, drowsiness or low blood pressure on standing can cause falls in older adults.", "Stand up slowly; ask about the lowest effective dose."),
+    (_m(["Urinary antiseptic"]), lambda c: c.egfr is not None and c.egfr < 45, "High", "Nitrofurantoin does not work well and is more toxic when eGFR is below 45.", "Ask your doctor for a different UTI antibiotic."),
+    (_m(["Sulfonamide antibiotic"]), "renal_impairment", "Moderate", "Co-trimoxazole needs dose adjustment and raises potassium in kidney disease.", "Ask for a potassium and creatinine check."),
+    (_m(["Aminoglycoside", "Glycopeptide antibiotic"]), "renal_impairment", "High", "These antibiotics are cleared by the kidneys and can damage them further.", "Needs drug-level monitoring and dose adjustment."),
+    (_m(["Antitubercular (Isoniazid)", "Antitubercular (other first-line)", "Nitroimidazole"], names=["Nimesulide"]), "hepatic_impairment", "High", "This medicine can injure the liver, and your liver is already affected.", "Needs liver-function monitoring and specialist review."),
+    (_m(["Antimalarial (quinoline)"]), "diabetes", "Moderate", "Hydroxychloroquine/chloroquine can lower blood sugar.", "Monitor glucose; your diabetes doses may need to fall."),
+    (_m(["Prokinetic (D2 antagonist)"]), "elderly", "Moderate", "Domperidone/metoclopramide carry heart-rhythm and movement side-effects in older adults.", "Use the lowest dose for the shortest time (usually under 7 days)."),
+    (_m(["Bupropion", "Carbapenem"]), "seizure_disorder", "High", "This medicine lowers the seizure threshold.", "Ask your doctor for an alternative."),
+    (_m(["Antispasmodic (anticholinergic)", "Inhaled anticholinergic (LAMA/SAMA)"]), "glaucoma", "High", "Anticholinergic drugs can trigger angle-closure glaucoma.", "Check with your eye specialist."),
 ]
 
 
@@ -200,7 +219,8 @@ def allergy_alerts(meds: list[dict], allergies: list[dict], kb: KB):
             if direct and norm(direct["name"]) == norm(m["name"]):
                 out.append({"drug": m["name"], "allergen": al["allergen"], "level": "Critical", "message": f"You have recorded an allergy to {al['allergen']} - this is the same medicine.", "advice": "Do not take it; contact your doctor now."})
             elif key and (m["class_name"] in ALLERGENS[key]["classes"] or m["name"] in ALLERGENS[key]["drugs"]):
-                soft = ALLERGENS[key].get("soft")
+                spec = ALLERGENS[key]
+                soft = (spec.get("soft") or m["class_name"] in spec.get("soft_classes", ())) and m["class_name"] not in spec.get("hard_classes", ())
                 out.append({"drug": m["name"], "allergen": al["allergen"], "level": "Moderate" if soft else "High",
                             "message": f"{m['name']} belongs to the group linked to your {ALLERGENS[key]['label']} allergy" + (" (cross-reaction is uncommon but possible)." if soft else "."),
                             "advice": "Ask your doctor or pharmacist to confirm it is safe for you."})
@@ -214,11 +234,15 @@ MONITOR = [
     (lambda m: "hyperkalemia_risk" in m["tags"], "Potassium and creatinine", "Can raise potassium."),
     (lambda m: "hypokalemia_risk" in m["tags"], "Potassium and magnesium", "Can lower potassium."),
     (lambda m: "qt_risk" in m["tags"], "ECG (QTc interval)", "Can prolong the QT interval."),
-    (lambda m: m["name"] in ("Digoxin", "Lithium carbonate", "Phenytoin", "Carbamazepine", "Cyclosporine", "Tacrolimus", "Theophylline", "Valproate", "Methotrexate", "Aminophylline"), "Drug blood level", "Narrow safety margin."),
+    (lambda m: m["name"] in ("Digoxin", "Lithium carbonate", "Phenytoin", "Carbamazepine", "Cyclosporine", "Tacrolimus", "Theophylline", "Valproate", "Methotrexate", "Aminophylline", "Gentamicin", "Amikacin", "Vancomycin"), "Drug blood level", "Narrow safety margin."),
+    (lambda m: m["class_name"] == "Antimalarial (quinoline)", "Eye examination (retina) yearly", "Long-term hydroxychloroquine can damage the retina."),
+    (lambda m: m["class_name"] in ("Aminoglycoside",) or "ototoxicity_risk" in m["tags"], "Hearing check", "Can affect hearing."),
+    (lambda m: "hypercalcemia_risk" in m["tags"] and m["name"] != "Cholecalciferol", "Serum calcium", "Active vitamin D can raise calcium."),
+    (lambda m: m["class_name"] == "Thiazolidinedione", "Weight and ankle swelling", "Can cause fluid retention."),
     (lambda m: "hypoglycemia_risk" in m["tags"], "Blood glucose / HbA1c", "Can cause low blood sugar."),
     (lambda m: "bone_marrow_suppression_risk" in m["tags"], "Complete blood count", "Can lower blood counts."),
     (lambda m: m["tags"] and ({"nephrotoxicity_risk", "renal_risk"} & set(m["tags"])), "Kidney function (creatinine / eGFR)", "Can affect the kidneys."),
-    (lambda m: m["class_name"] in ("Statin", "Acetaminophen", "Antitubercular (Rifamycin)") or m["name"] in ("Methotrexate", "Valproate"), "Liver function tests", "Can affect the liver."),
+    (lambda m: m["class_name"] in ("Statin", "Acetaminophen", "Antitubercular (Rifamycin)", "Antitubercular (Isoniazid)", "Antitubercular (other first-line)") or m["name"] in ("Methotrexate", "Valproate", "Nimesulide", "Azathioprine"), "Liver function tests", "Can affect the liver."),
     (lambda m: "bradycardia_risk" in m["tags"], "Heart rate and ECG", "Can slow the heart."),
     (lambda m: "hypotension_risk" in m["tags"], "Blood pressure", "Can lower blood pressure."),
     (lambda m: m["name"] == "Levothyroxine", "TSH (6-8 weeks after any change)", "Thyroid dose depends on absorption."),
@@ -294,6 +318,25 @@ def diet_plan(meds, ctx: Ctx, flagged_diet: list[str]):
     if _tag(meds, "qt_risk"):
         add("limit", "Energy drinks and very high caffeine", "Can add to heart-rhythm effects.")
         add("keep_consistent", "Balanced electrolytes (fruit, vegetables, adequate fluids)", "Low potassium/magnesium raises QT risk.")
+    if _cls(meds, "Nitroimidazole"):
+        add("avoid", "All alcohol (including tonics/syrups with alcohol) during the course and for 72 hours after the last dose", "Metronidazole/tinidazole/ornidazole can cause a severe flushing, vomiting reaction with alcohol.")
+    if _cls(meds, "Oxazolidinone"):
+        add("limit", "Large servings of aged cheese, cured meats, fermented soy and tap beer during the linezolid course", "Linezolid weakly blocks tyramine breakdown.")
+    if _cls(meds, "Antitubercular (Isoniazid)"):
+        add("avoid", "Alcohol throughout TB treatment", "Adds to liver damage from TB medicines.")
+        add("limit", "Tuna, mackerel and aged cheese (histamine/tyramine-rich)", "Isoniazid can cause flushing, headache and palpitations with these foods.")
+        add("notes", "Ask whether you should take pyridoxine (vitamin B6) with isoniazid.", "Prevents isoniazid nerve damage, especially in diabetes, alcohol use or malnutrition.")
+    if _cls(meds, "Antitubercular (Rifamycin)"):
+        add("timing", "Take rifampicin on an empty stomach (1 hour before or 2 hours after food)", "Food reduces absorption; urine/tears turning orange is expected.")
+    if _cls(meds, "Alpha-glucosidase inhibitor"):
+        add("recommended", "Keep glucose (dextrose) tablets - not table sugar - for low-sugar episodes", "Acarbose/voglibose block sugar breakdown, so sucrose works slowly.")
+        add("timing", "Take voglibose/acarbose with the first bite of each main meal", "It works on the carbohydrate in that meal.")
+    if _cls(meds, "Herbal supplement (antiplatelet effect)", "Proteolytic enzyme") and _tag(meds, "anticoagulant", "antiplatelet"):
+        add("avoid", "Supplement-strength garlic, ginkgo, turmeric/curcumin capsules", "They add to bleeding risk with blood thinners (normal food amounts are fine).")
+    if _cls(meds, "Ursodeoxycholic acid"):
+        add("timing", "Keep aluminium antacids 2 hours away from ursodeoxycholic acid", "They bind it.")
+    if _cls(meds, "Thiazolidinedione"):
+        add("limit", "Salt", "Pioglitazone causes fluid retention.")
     if c("diabetes"):
         add("limit", "Sugary drinks, sweets and refined carbohydrates; prefer whole grains and millets", "Supports blood-sugar control.")
     if c("hypertension", "heart_disease", "heart_failure") or c("renal_impairment"):
@@ -321,11 +364,12 @@ def analyze(kb: KB, profile: dict, meds: list[dict], conditions: list[dict], all
     active = [m for m in meds if m.get("status", "active") == "active"]
     recognised, unassessed, seen = [], [], set()
     for m in active:
-        d = kb.resolve(m["name"])
-        if d and d["name"] not in seen:
-            seen.add(d["name"]); recognised.append({**d, "entered_as": m["name"], "dose": m.get("dose"), "frequency": m.get("frequency")})
-        elif not d:
+        recs = kb.resolve_all(m["name"])  # expands Indian FDCs (e.g. Telma-H -> telmisartan + hydrochlorothiazide)
+        if not recs:
             unassessed.append(m["name"])
+        for d in recs:
+            if d["name"] not in seen:
+                seen.add(d["name"]); recognised.append({**d, "entered_as": m["name"], "dose": m.get("dose"), "frequency": m.get("frequency")})
     n = len(recognised) + len(unassessed)
 
     confirmed, possible = [], []
