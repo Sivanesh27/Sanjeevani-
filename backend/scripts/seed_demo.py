@@ -119,9 +119,15 @@ def main():
     Base.metadata.create_all(db_engine)
     with SessionLocal() as db:
         kbsvc.seed_kb(db)
+        seed_patients(db, reset=args.reset)
+
+
+def seed_patients(db, reset=False):
+    """Create the demo patients that don't exist yet (also called at API start when SEED_DEMO_PATIENTS=true)."""
+    if True:
         kb = kbsvc.get_kb(db)
         emails = [p["email"] for p in PATIENTS]
-        if args.reset:
+        if reset:
             for u in db.scalars(select(User).where(User.email.in_(emails))):
                 db.delete(u)
             db.commit()

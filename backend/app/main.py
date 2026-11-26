@@ -1,4 +1,5 @@
 import logging
+import os
 from contextlib import asynccontextmanager
 from fastapi import Depends, FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -29,6 +30,14 @@ async def lifespan(app: FastAPI):
     with SessionLocal() as db:
         kbsvc.seed_kb(db)
         seed.seed_admins(db)
+        if os.environ.get("SEED_DEMO_PATIENTS", "").lower() == "true":  # opt-in: 10 fictional demo patients (scripts/seed_demo.py)
+            try:
+                import importlib.util
+                spec = importlib.util.spec_from_file_location("seed_demo", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts", "seed_demo.py"))
+                mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+                mod.seed_patients(db)
+            except Exception as e:
+                log.error("Demo patient seeding failed: %s", e)
     kbsvc.get_kb()
     log.info("Sanjeevani AI ready (env=%s, rls=%s)", settings.env, settings.enable_rls)
     yield

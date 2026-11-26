@@ -143,16 +143,31 @@ class KB:
         d = self.drugs.get(norm(name)); return d["class_name"] if d else None
 
 
-def seed_kb(db: Session) -> int:
-    if db.scalar(select(func.count()).select_from(KBDrug)):
-        return 0
-    syn = json.load(open(os.path.join(DATA, "synonyms.json")))
+def seed_kb(db: Session) -> dict:
+    """Sync the shipped KB files into the database at every start. Additive only:
+    new drugs, new interaction pairs and new synonyms are added; existing rows (including
+    doctors' edits in the Data Explorer) are never changed or deleted."""
+    syn = json.load(open(os.path.join(DATA, "synonyms.json"), encoding="utf-8"))
+    have = {d.name.lower(): d for d in db.scalars(select(KBDrug))}
+    nd = ns = ni = 0
     for d in json.load(open(os.path.join(DATA, "kb_drugs.json"), encoding="utf-8")):
-        db.add(KBDrug(name=d["name"], class_name=d["class_name"], kind=d["kind"], tags=d["tags"], synonyms=syn.get(d["name"], [])))
+        row = have.get(d["name"].lower())
+        if row is None:
+            db.add(KBDrug(name=d["name"], class_name=d["class_name"], kind=d["kind"], tags=d["tags"], synonyms=syn.get(d["name"], []))); nd += 1
+        else:
+            cur = list(row.synonyms or [])
+            extra = [s for s in syn.get(d["name"], []) if s not in cur]
+            if extra:
+                row.synonyms = cur + extra; ns += len(extra)
+    pairs = {frozenset((a.lower(), b.lower())) for a, b in db.execute(select(KBInteraction.drug_a, KBInteraction.drug_b))}
     for r in json.load(open(os.path.join(DATA, "kb_interactions.json"), encoding="utf-8")):
-        db.add(KBInteraction(**r))
+        k = frozenset((r["drug_a"].lower(), r["drug_b"].lower()))
+        if k not in pairs:
+            db.add(KBInteraction(**r)); pairs.add(k); ni += 1
     db.commit()
-    return 1
+    if nd or ns or ni:
+        log.warning("KB sync: +%d drugs, +%d synonyms, +%d interactions", nd, ns, ni)
+    return {"drugs": nd, "synonyms": ns, "interactions": ni}
 
 
 def get_kb(db: Session | None = None) -> KB:
